@@ -1,0 +1,179 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Strict//EN"
+    "http://www.w3.org/TR/xhtml1/DTD/xhtml1-strict.dtd">
+<html xmlns="http://www.w3.org/1999/xhtml" xml:lang="id" lang="id">
+<head>
+    <meta http-equiv="Content-Type" content="application/xhtml+xml; charset=UTF-8" />
+    <title>AtmaFess — Kirim Menfess Baru</title>
+    <link rel="stylesheet" type="text/css" href="css/style.css" />
+    <script type="text/javascript" src="js/script.js"></script>
+</head>
+<body>
+
+    <!-- Navbar -->
+    <div id="navbar">
+        <div class="container nav-content">
+            <div class="logo">
+                <a href="index.php">AtmaFess <img src="images/maskot.png" alt="Logo AtmaFess"
+                    style="width: 40px; height: 40px; max-width: 40px; object-fit: contain;" /></a>
+            </div>
+            <ul class="nav-links">
+                <li><a href="index.php">Beranda</a></li>
+                <li><a href="new_menfess.xhtml" class="active">+ New Menfess</a></li>
+                <li><a href="profil.php">Profil Saya</a></li>
+                <li><a href="admin.php">Admin</a></li>
+                <li><a href="menfess.php?aksi=logout" class="btn-logout">Logout</a></li>
+            </ul>
+        </div>
+    </div>
+
+    <!-- Main Content: Layout 2 Kolom (Kiri: Rules & Contoh, Kanan: Form Kirim) -->
+    <div class="container main-layout-timeline">
+
+        <!-- Kolom Kiri: Kotak Rules AtmaFess & Contoh Menfess -->
+        <div class="sidebar-filter">
+            <!-- 1. Kotak Rules AtmaFess -->
+            <div class="card card-rules" style="margin-bottom: 20px;">
+                <h3 style="color: #3b7ea1; margin-bottom: 8px;">📜 Rules AtmaFess!!</h3>
+                <p style="font-size: 13px; color: #334155; line-height: 1.6; margin-bottom: 8px;">
+                    Sebelum mengirim menfess atau curhatan, mohon perhatikan aturan berikut:
+                </p>
+                <ul class="rules-list" style="padding-left: 18px; font-size: 13px; color: #475569; line-height: 1.6;">
+                    <li>Kirim menfess lewat form ini, tag <strong>!AFS</strong> akan ditambahkan otomatis di awal pesan.</li>
+                    <li>Dilarang mengandung unsur SARA, ujaran kebencian, atau <em>bullying</em>.</li>
+                    <li>Hindari menyebutkan nama lengkap atau data privasi pihak lain tanpa izin.</li>
+                    <li>Gunakan bahasa yang sopan meskipun dikirim secara anonim.</li>
+                    <li>Menfess yang melanggar aturan akan langsung dihapus oleh Admin.</li>
+                </ul>
+            </div>
+
+            <!-- 2. Kotak Contoh Menfess -->
+            <div class="card card-examples">
+                <h3 style="color: #3d6b47; margin-bottom: 8px;">💡 Contoh Menfess</h3>
+                <p class="subtitle" style="margin-bottom: 12px;">Mau ikutan seru-seruan? Ini beberapa contoh format fess:</p>
+
+                <div class="example-item">
+                    <span class="example-tag">Apresiasi</span>
+                    <p>"!AFS Makasih banyak buat kelompok 4 kelas Basis Data yang udah bantu jelasin materi ERD tadi sore!"</p>
+                </div>
+
+                <div class="example-item">
+                    <span class="example-tag">Info Kampus</span>
+                    <p>"!AFS Info dong guys, ada yang nemu tumbler warna biru muda ketinggalan di Perpus Kampus 2?"</p>
+                </div>
+
+                <div class="example-item">
+                    <span class="example-tag">Confess</span>
+                    <p>"!AFS Salam kenal buat kakak tingkat FTI yang sering pakai hoodie abu-abu di kantin, semangat ya!"</p>
+                </div>
+            </div>
+        </div>
+
+        <!-- Kolom Kanan: Form Kirim Menfess -->
+        <div class="timeline-feed">
+            <div class="card form-card-main">
+                <h2>Kirim Menfess Baru 💌</h2>
+                <p class="subtitle">Sampaikan pesan, apresiasi, atau curhatanmu dengan aman di AtmaFess.</p>
+
+                <form action="menfess.php" method="post" onsubmit="return validasiMenfess();">
+                    <input type="hidden" name="aksi" value="kirim_menfess" />
+
+                    <div class="form-group">
+                        <label><strong>Kategori Menfess:</strong></label><br />
+                        <div class="radio-group-inline" style="margin-top: 6px;">
+                            <input type="radio" id="anonim" name="identitas" value="Anonim" checked="checked" />
+                            <label for="anonim">Send As Anonim</label>
+                            <input type="radio" id="publik" name="identitas" value="Publik" style="margin-left: 15px;" />
+                            <label for="publik">Send As Public (memakai username)</label>
+                        </div>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="fakultas"><strong>Fakultas Tujuan:</strong></label>
+                        <select id="fakultas" name="fakultas">
+                            <option value="">-- Pilih Fakultas --</option>
+                            <option value="FTI">FTI</option>
+                            <option value="Teknik">Teknik</option>
+                            <option value="FBE">FBE</option>
+                            <option value="Hukum">Hukum</option>
+                            <option value="FISIP">FISIP</option>
+                            <option value="Kedokteran">Kedokteran</option>
+                            <option value="Teknobiologi">Teknobiologi</option>
+                        </select>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="prodi"><strong>Program Studi (Prodi):</strong></label>
+                        <select id="prodi" name="prodi">
+                            <option value="">-- Pilih Prodi --</option>
+                        </select>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="tujuan"><strong>Untuk (To):</strong></label>
+                        <input type="text" id="tujuan" name="tujuan" placeholder="Cth: Dosen Wali / Teman seangkatan" />
+                    </div>
+
+                    <div class="form-group">
+                        <label for="pesan"><strong>Apa yang ingin kamu bagi:</strong></label>
+                        <textarea id="pesan" name="pesan" rows="6" placeholder="Tulis curhatan atau confess kamu di sini..."></textarea>
+                    </div>
+
+                    <div class="form-group" style="margin-top: 20px;">
+                        <input type="submit" name="send_fess" value="Kirim Menfess Sekarang" class="btn-primary" />
+                    </div>
+                </form>
+            </div>
+        </div>
+
+    </div>
+
+    <!-- Modal Pop-up Login -->
+    <div id="loginModal" class="modal-overlay" style="display: none;">
+        <div class="modal-card">
+            <button type="button" class="modal-close" onclick="tutupModalLogin()">&times;</button>
+
+            <h2>Login</h2>
+            <p class="subtitle">Login dulu yuk, biar bisa akses semua fitur AtmaFess.</p>
+
+            <form action="menfess.php" method="post">
+                <input type="hidden" name="aksi" value="login" />
+
+                <div class="form-group">
+                    <label><strong>Login Sebagai:</strong></label><br />
+                    <div class="radio-group-inline" style="margin-top: 6px;">
+                        <input type="radio" id="modal_role_mahasiswa" name="role" value="user" checked="checked" />
+                        <label for="modal_role_mahasiswa">mahasiswa</label>
+                        <input type="radio" id="modal_role_admin" name="role" value="admin" style="margin-left: 15px;" />
+                        <label for="modal_role_admin">admin</label>
+                    </div>
+                </div>
+
+                <div class="form-group">
+                    <label for="modal_user"><strong>Email / Username</strong></label>
+                    <input type="text" id="modal_user" name="username" placeholder="Email / Username" />
+                </div>
+
+                <div class="form-group">
+                    <label for="modal_pass"><strong>Password</strong></label>
+                    <input type="password" id="modal_pass" name="password" placeholder="Password" />
+                </div>
+
+                <div class="form-group" style="margin-top: 16px;">
+                    <input type="submit" value="Login" class="btn-modal-submit" />
+                </div>
+
+                <p style="text-align: center; font-size: 13px; color: #64748b; margin-top: 15px;">
+                    Belum punya akun? <a href="regist.xhtml" style="color: #2d6a4f; font-weight: 600; text-decoration: none;">Daftar</a>
+                </p>
+            </form>
+        </div>
+    </div>
+
+    <!-- Footer -->
+    <div id="footer">
+        <p>&copy; 2026 AtmaFess — All Right Reserved</p>
+    </div>
+
+</body>
+</html>

@@ -1,0 +1,106 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Strict//EN"
+    "http://www.w3.org/TR/xhtml1/DTD/xhtml1-strict.dtd">
+<html xmlns="http://www.w3.org/1999/xhtml" xml:lang="id" lang="id">
+<head>
+    <meta http-equiv="Content-Type" content="application/xhtml+xml; charset=UTF-8" />
+    <title>AtmaFess — Sign Up</title>
+    <link rel="stylesheet" type="text/css" href="css/style.css" />
+    <script type="text/javascript" src="js/script.js"></script>
+</head>
+
+<body class="halaman-login halaman-register">
+
+    <div class="login-container">
+
+        <div class="login-card">
+
+            <h2>Bergabung dengan AtmaFess <img src="images/maskot.png" alt="Logo AtmaFess"
+                    style="width: 40px; height: 40px; max-width: 40px; object-fit: contain;" /></h2>
+
+            <p class="login-subtitle">
+                Buat akunmu dan mulai berbagi cerita!
+            </p>
+
+            <form action="menfess.php" method="post">
+
+                <input type="hidden" name="aksi" value="register" />
+
+                <div class="login-form-group">
+                    <label>Daftar Sebagai:</label>
+
+                    <div class="radio-group">
+                        <input type="radio" id="role_mahasiswa" name="role"
+                            value="user" checked="checked" />
+                        <label for="role_mahasiswa">Mahasiswa</label>
+
+                        <input type="radio" id="role_admin" name="role"
+                            value="admin" />
+                        <label for="role_admin">Admin</label>
+                    </div>
+                </div>
+
+                <div class="login-form-group">
+                    <label for="nama">Nama Lengkap:</label>
+                    <input type="text" id="nama" name="nama"
+                        placeholder="Masukkan nama lengkap"
+                        required="required" />
+                </div>
+
+                <div class="login-form-group">
+                    <label for="username">Username:</label>
+                    <input type="text" id="username" name="username"
+                        placeholder="Buat username"
+                        required="required" />
+                </div>
+
+                <div class="login-form-group">
+                    <label for="email">Email Mahasiswa:</label>
+                    <input type="text" id="email" name="email"
+                        placeholder="Gunakan email mahasiswa UAJY"
+                        required="required" />
+                </div>
+
+                <div class="login-form-group">
+                    <label for="password">Password:</label>
+                    <div class="password-wrapper">
+                        <input type="password" id="password" name="password"
+                            placeholder="Buat password (min. kombinasi 8 karakter)"
+                            required="required" />
+                        <button type="button" class="toggle-password"
+                            onclick="togglePassword('password', this)">Tampilkan</button>
+                    </div>
+                </div>
+
+                <div class="login-form-group">
+                    <label for="konfirmasi">Konfirmasi Password:</label>
+                    <div class="password-wrapper">
+                        <input type="password" id="konfirmasi" name="konfirmasi"
+                            placeholder="Masukkan ulang password"
+                            required="required" />
+                        <button type="button" class="toggle-password"
+                            onclick="togglePassword('konfirmasi', this)">Tampilkan</button>
+                    </div>
+                </div>
+
+                <div class="login-form-group">
+                    <input type="submit" value="Daftar Sekarang" class="btn-login" />
+                </div>
+
+            </form>
+
+            <p class="register-link">
+                Sudah punya akun?
+                <a href="login.xhtml">Masuk di sini</a>
+            </p>
+
+        </div>
+
+        <p class="login-footer">
+            &copy; 2026 AtmaFess — All Right Reserved
+        </p>
+
+    </div>
+
+</body>
+</html>
