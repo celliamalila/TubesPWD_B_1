@@ -24,8 +24,8 @@ if (!$user) {
     die("Data pengguna tidak ditemukan!");
 }
 
-$templateShifu = 'images/shifu.jpeg';
-$fotoProfil = $templateShifu;
+$templateProfil = 'images/profile template.png';
+$fotoProfil = $templateProfil;
 $punyaFotoCustom = false;
 
 if (!empty($user['foto_profil'])) {
@@ -35,7 +35,7 @@ if (!empty($user['foto_profil'])) {
         $punyaFotoCustom = true;
     } elseif (file_exists(__DIR__ . '/images/' . $namaFileAman)) {
         $fotoProfil = 'images/' . $namaFileAman;
-        $punyaFotoCustom = (strtolower($namaFileAman) !== 'shifu.jpeg');
+        $punyaFotoCustom = (strtolower($namaFileAman) !== 'profile template.png');
     }
 }
 ?>

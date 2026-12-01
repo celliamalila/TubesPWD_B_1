@@ -496,7 +496,7 @@ elseif ($aksi === 'hapus_foto_profil') {
         $namaFileLama   = basename($dataFoto['foto_profil']);
         $fileImagesLama = __DIR__ . '/images/' . $namaFileLama;
         $fileUploadLama = __DIR__ . '/uploads/profil/' . $namaFileLama;
-        $fileBawaan     = array('shifu.jpeg', 'profile.jpeg', 'maskot.png');
+        $fileBawaan     = array('profile template.png', 'profile.jpeg', 'maskot.png');
 
         if (!in_array(strtolower($namaFileLama), $fileBawaan, true)) {
             if (file_exists($fileImagesLama)) {
