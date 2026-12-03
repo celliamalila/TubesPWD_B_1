@@ -221,9 +221,9 @@ elseif ($aksi === 'kirim_menfess') {
     $kategori = $fakultas . ' - ' . $prodi;
     $query = mysqli_prepare(
         $conn,
-        "INSERT INTO menfess (id_user, kategori, identitas, isi_pesan) VALUES (?, ?, ?, ?)"
+        "INSERT INTO menfess (id_user, kategori, identitas, tujuan, isi_pesan) VALUES (?, ?, ?, ?, ?)"
     );
-    mysqli_stmt_bind_param($query, "isss", $id_user, $kategori, $identitas, $pesan);
+    mysqli_stmt_bind_param($query, "issss", $id_user, $kategori, $identitas, $tujuan, $pesan);
 
     if (mysqli_stmt_execute($query)) {
         mysqli_stmt_close($query);
@@ -496,7 +496,7 @@ elseif ($aksi === 'hapus_foto_profil') {
         $namaFileLama   = basename($dataFoto['foto_profil']);
         $fileImagesLama = __DIR__ . '/images/' . $namaFileLama;
         $fileUploadLama = __DIR__ . '/uploads/profil/' . $namaFileLama;
-        $fileBawaan     = array('profile template.png', 'profile.jpeg', 'maskot.png');
+        $fileBawaan     = array('shifu.jpeg', 'profile template.png', 'profile.jpeg', 'maskot.png');
 
         if (!in_array(strtolower($namaFileLama), $fileBawaan, true)) {
             if (file_exists($fileImagesLama)) {

@@ -7,7 +7,7 @@ $filterIdentitas = $_GET['filter_identitas'] ?? 'Semua';
 $filterFakultas  = $_GET['filter_fakultas'] ?? 'Semua';
 $filterProdi     = $_GET['filter_prodi'] ?? 'Semua';
 
-$sqlMenfess = "SELECT m.id_menfess, m.id_user, m.kategori, m.identitas, m.isi_pesan, m.status, m.created_at, u.username, u.nama, u.role
+$sqlMenfess = "SELECT m.id_menfess, m.id_user, m.kategori, m.identitas, m.tujuan, m.isi_pesan, m.status, m.created_at, u.username, u.nama, u.role
                FROM menfess m
                LEFT JOIN users u ON m.id_user = u.id_user
                WHERE m.status IN ('tampil', 'approved')";
@@ -48,6 +48,7 @@ if ($resMenfess) {
             'tipe'       => 'menfess',
             'id'         => (int)$row['id_menfess'],
             'pengirim'   => $pengirimTampil,
+            'tujuan'     => trim((string)($row['tujuan'] ?? '')),
             'kategori'   => (string)$row['kategori'],
             'judul'      => '',
             'isi'        => $isiAfs,
@@ -75,6 +76,7 @@ if ($tampilkanInfo) {
                 'tipe'       => 'announcement',
                 'id'         => (int)$info['id_announcement'],
                 'pengirim'   => '!INFO',
+                'tujuan'     => '',
                 'kategori'   => 'Pengumuman Admin',
                 'judul'      => (string)$info['judul'],
                 'isi'        => $isiInfo,
@@ -188,6 +190,9 @@ $daftarFakultas = ['FTI', 'Teknik', 'FBE', 'Hukum', 'FISIP', 'Kedokteran', 'Tekn
                         <div class="menfess-meta">
                             <span class="badge-sender">
                                 Dari: <strong><?php echo htmlspecialchars($item['pengirim']); ?></strong>
+                                <?php if ($item['tipe'] === 'menfess' && $item['tujuan'] !== ''): ?>
+                                    | Untuk: <strong><?php echo htmlspecialchars($item['tujuan']); ?></strong>
+                                <?php endif; ?>
                                 | <span class="<?php echo $badgeClass; ?>"><?php echo htmlspecialchars($item['kategori']); ?></span>
                             </span>
                         </div>
